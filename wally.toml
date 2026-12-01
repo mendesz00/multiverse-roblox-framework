@@ -6,7 +6,7 @@ license = "MIT"
 realm = "server"
 registry = "https://github.com/UpliftGames/wally-index"
 repository = "https://github.com/mendesz00/multiverse-roblox-framework"
-exclude = ["tests", "docs", "examples", "demo.project.json", "rokit.toml"]
+exclude = ["tests", "benchmarks", "docs", "examples", "demo.project.json", "rokit.toml"]
 private = true
 
 [dependencies]

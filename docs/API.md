@@ -20,3 +20,9 @@ Constructors reject malformed configurations. Modules use mutable instances; tre
 - AnimationPlan.select(intents): ordered animation intents with name, priority, and active fields; first active intent wins ties. Does not load animation assets.
 - Spacing.step(x,z,tx,tz,distance,maxStep): bounded planar approach or retreat; does not handle collision or pathfinding.
 - GridLayout.columns(width,minCell,gap,maxColumns): returns column count and cell width for UI adapters.
+
+- FixedStep.new(interval,maxSteps): advance(dt,callback) returns steps, droppedSeconds, interpolationAlpha; consumes a tick before callback, resets busy on failure. Non-yielding callbacks only.
+- SpatialHash.new(cellSize,capacity): upsert(id,x,z), remove(id), query(x,z,radius) returns sorted ids. Query scans at most 4096 cells. Positions and identifiers are caller-owned.
+- StatusEffects.new(capacity): advance(tick) returns sorted expired ids; apply(id,durationTicks) refreshes without shortening; remaining(id); remove(id).
+- ReplayWindow.new(maxAdvance): accept(sequence) rejects stale, duplicate or excessively large jumps. Use one instance per trusted session/stream.
+- WorkQueue now uses a bounded ring buffer and defers newly enqueued work to the next drain.

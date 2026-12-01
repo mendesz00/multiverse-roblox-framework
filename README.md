@@ -21,17 +21,30 @@ Experimental, dependency-free Luau primitives for Roblox game servers. Built ind
 | AnimationPlan | Animation intent selection |
 | Spacing | Bounded planar approach and retreat |
 | GridLayout | Responsive grid sizing |
+| FixedStep | Bounded simulation timestep |
+| SpatialHash | Bounded planar proximity index |
+| StatusEffects | Deterministic status duration tracking |
+| ReplayWindow | Monotonic per-session sequence validation |
 
 ## Start
 
 Clone the repository. Run `rojo build demo.project.json -o demo.rbxlx` and open the resulting file in Roblox Studio; click Play and inspect Output. Or import the ModuleScripts into a server-only folder; keep the package entry point as its parent ModuleScript.
 
-Run `lune run tests/run.luau` `lune run tests/expanded.luau`, and `lune run tests/adapters.luau` with a compatible Lune runtime. The CI workflow, if enabled, records results. See [usage](docs/USAGE.md), [API](docs/API.md), [limitations](docs/RELEASE_CHECKLIST.md), [contributing](CONTRIBUTING.md), [security](SECURITY.md).
+Run the test scripts with Lune:
+
+```sh
+lune run tests/run.luau
+lune run tests/expanded.luau
+lune run tests/adapters.luau
+lune run tests/hardening.luau
+```
+
+See [security boundaries](docs/THREAT_MODEL.md) and [benchmark instructions](docs/BENCHMARKS.md). The CI workflow, if enabled, records results. See [usage](docs/USAGE.md), [API](docs/API.md), [limitations](docs/RELEASE_CHECKLIST.md), [contributing](CONTRIBUTING.md), [security](SECURITY.md).
 
 Wally metadata is prepared but publishing is disabled until package validation and maintainer authentication. Do not assume the package is available on a registry.
 
 ## Português
 
-Biblioteca experimental com 15 componentes Luau independentes para servidores Roblox. Sem dependências de terceiros no código da biblioteca. A demo Rojo e os testes devem ser executados antes de uso em produção. Não é um motor AAA completo: são componentes pequenos para construir sistemas maiores.
+Biblioteca experimental com 19 componentes Luau independentes para servidores Roblox. Sem dependências de terceiros no código da biblioteca. A demo Rojo e os testes devem ser executados antes de uso em produção. Não é um motor AAA completo: são componentes pequenos para construir sistemas maiores.
 
 [Guia de uso e contribuições](docs/USAGE.md) · [Licença MIT](LICENSE)

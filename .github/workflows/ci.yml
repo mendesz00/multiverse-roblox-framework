@@ -33,6 +33,9 @@ jobs:
           lune run tests/run.luau
           lune run tests/expanded.luau
           lune run tests/adapters.luau
+          lune run tests/hardening.luau
+      - name: Record reproducible benchmark output
+        run: lune run benchmarks/run.luau
       - name: Build demo and standalone package
         run: |
           rojo --version

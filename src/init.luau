@@ -15,4 +15,8 @@ return table.freeze({
     AnimationPlan = require(script.AnimationPlan),
     Spacing = require(script.Spacing),
     GridLayout = require(script.GridLayout),
+    FixedStep = require(script.FixedStep),
+    SpatialHash = require(script.SpatialHash),
+    StatusEffects = require(script.StatusEffects),
+    ReplayWindow = require(script.ReplayWindow),
 })
