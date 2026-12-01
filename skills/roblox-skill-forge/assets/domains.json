@@ -1,0 +1,455 @@
+{
+  "combat": {
+    "priority": 5,
+    "keywords": [
+      "combat",
+      "battle",
+      "hitbox",
+      "damage",
+      "attack",
+      "combo"
+    ],
+    "goal": "Authoritative combat",
+    "steps": [
+      "Map attack states and recovery",
+      " validate reach, ownership and damage on server",
+      " instrument latency and interruptions"
+    ],
+    "tests": [
+      "valid strike",
+      "out of range",
+      "duplicate",
+      "death during combo"
+    ]
+  },
+  "npc-ai": {
+    "priority": 4,
+    "keywords": [
+      "npc",
+      "brain",
+      "utility",
+      "behavior",
+      "pathfind",
+      "enemy"
+    ],
+    "goal": "NPC decisions",
+    "steps": [
+      "Separate sensing, decisions and movement",
+      " cap replanning",
+      " define lost-target recovery"
+    ],
+    "tests": [
+      "missing target",
+      "blocked path",
+      "score tie",
+      "NPC cleanup"
+    ]
+  },
+  "raids": {
+    "priority": 5,
+    "keywords": [
+      "raid",
+      "boss",
+      "phase",
+      "encounter"
+    ],
+    "goal": "Boss encounters",
+    "steps": [
+      "Map entry permissions and phases",
+      " isolate encounters",
+      " guarantee one reward per completion"
+    ],
+    "tests": [
+      "leader disconnect",
+      "phase crossing",
+      "duplicate reward",
+      "cleanup"
+    ]
+  },
+  "animation": {
+    "priority": 4,
+    "keywords": [
+      "animation",
+      "anim",
+      "rig",
+      "motor6d",
+      "blend"
+    ],
+    "goal": "Animation and rigging",
+    "steps": [
+      "Verify asset ownership and rig compatibility",
+      " separate visual timing from server damage",
+      " test transitions"
+    ],
+    "tests": [
+      "asset inaccessible",
+      "incompatible rig",
+      "interruption",
+      "mobile"
+    ]
+  },
+  "world": {
+    "priority": 3,
+    "keywords": [
+      "world",
+      "terrain",
+      "biome",
+      "noise",
+      "grid",
+      "map",
+      "procedural"
+    ],
+    "goal": "Procedural worlds",
+    "steps": [
+      "Preserve structures",
+      " define seeds, region bounds and budgets",
+      " validate streaming and collision"
+    ],
+    "tests": [
+      "repeat seed",
+      "region seam",
+      "preserved structure",
+      "mobile budget"
+    ]
+  },
+  "inventory": {
+    "priority": 5,
+    "keywords": [
+      "inventory",
+      "backpack",
+      "equip",
+      "forge",
+      "item",
+      "loot"
+    ],
+    "goal": "Inventory and equipment",
+    "steps": [
+      "Define item identity, ownership and slots",
+      " validate transactions",
+      " isolate persistence and migrations"
+    ],
+    "tests": [
+      "full bag",
+      "duplicate item",
+      "wrong slot",
+      "save failure"
+    ]
+  },
+  "data": {
+    "priority": 5,
+    "keywords": [
+      "datastore",
+      "persistence",
+      "save",
+      "profile",
+      "dataservice"
+    ],
+    "goal": "Data persistence",
+    "steps": [
+      "Map schemas and ownership",
+      " bound retries",
+      " design idempotent writes and reversible migrations"
+    ],
+    "tests": [
+      "concurrent save",
+      "old schema",
+      "timeout",
+      "disconnect"
+    ]
+  },
+  "security": {
+    "priority": 5,
+    "keywords": [
+      "security",
+      "remote",
+      "ratelimit",
+      "replay",
+      "anticheat",
+      "validation",
+      "admin"
+    ],
+    "goal": "Defensive server security",
+    "steps": [
+      "Map trust boundaries",
+      " validate identity, type, permission, rate and context",
+      " test only authorized environments"
+    ],
+    "tests": [
+      "malformed input",
+      "replay",
+      "permission denied",
+      "cleanup"
+    ]
+  },
+  "performance": {
+    "priority": 4,
+    "keywords": [
+      "performance",
+      "queue",
+      "profil",
+      "spatial",
+      "streaming",
+      "lod",
+      "benchmark"
+    ],
+    "goal": "Measured performance",
+    "steps": [
+      "Record baseline",
+      " profile and change one bottleneck at a time",
+      " measure identical desktop and mobile workloads"
+    ],
+    "tests": [
+      "frame spike",
+      "memory after cleanup",
+      "load cap",
+      "before and after"
+    ]
+  },
+  "ui": {
+    "priority": 4,
+    "keywords": [
+      "ui",
+      "gui",
+      "hud",
+      "layout",
+      "interface",
+      "screen"
+    ],
+    "goal": "Responsive interfaces",
+    "steps": [
+      "Map screens and focus",
+      " design responsive layout",
+      " test safe areas, touch and keyboard"
+    ],
+    "tests": [
+      "narrow portrait",
+      "landscape",
+      "modal focus",
+      "missing data"
+    ]
+  },
+  "networking": {
+    "priority": 5,
+    "keywords": [
+      "network",
+      "remote",
+      "replication",
+      "packet",
+      "sync"
+    ],
+    "goal": "Networking and replication",
+    "steps": [
+      "Map authority and message flow",
+      " bound payload and frequency",
+      " test latency and reconnect"
+    ],
+    "tests": [
+      "out of order",
+      "spam",
+      "latency",
+      "reconnect"
+    ]
+  },
+  "economy": {
+    "priority": 5,
+    "keywords": [
+      "economy",
+      "currency",
+      "shop",
+      "purchase",
+      "rebirth",
+      "reward"
+    ],
+    "goal": "Economy",
+    "steps": [
+      "Map sources and sinks",
+      " validate price and grants on server",
+      " simulate using synthetic data"
+    ],
+    "tests": [
+      "insufficient funds",
+      "duplicate purchase",
+      "invalid amount",
+      "inflation"
+    ]
+  },
+  "testing": {
+    "priority": 5,
+    "keywords": [
+      "test",
+      "spec",
+      "qa",
+      "validation",
+      "fixture"
+    ],
+    "goal": "Test engineering",
+    "steps": [
+      "Identify runners and risky contracts",
+      " write deterministic fixtures",
+      " distinguish standalone from Studio tests"
+    ],
+    "tests": [
+      "regression",
+      "invalid fixture",
+      "CI failure",
+      "missing Studio"
+    ]
+  },
+  "assets-3d": {
+    "priority": 3,
+    "keywords": [
+      "mesh",
+      "model",
+      "asset",
+      "blender",
+      "glb",
+      "fbx",
+      "texture"
+    ],
+    "goal": "3D assets",
+    "steps": [
+      "Verify license, scale, rig and UV",
+      " export isolated asset",
+      " validate geometry and collisions in Studio"
+    ],
+    "tests": [
+      "unlicensed asset",
+      "bad scale",
+      "import failure",
+      "triangle budget"
+    ]
+  },
+  "studio-rojo": {
+    "priority": 5,
+    "keywords": [
+      "rojo",
+      "project",
+      "studio",
+      "mcp",
+      "sync"
+    ],
+    "goal": "Studio and Rojo workflow",
+    "steps": [
+      "Find source of truth and locks",
+      " backup and review diff",
+      " build and play in isolation"
+    ],
+    "tests": [
+      "MCP absent",
+      "version conflict",
+      "build fail",
+      "rollback"
+    ]
+  },
+  "vfx-audio": {
+    "priority": 3,
+    "keywords": [
+      "vfx",
+      "particle",
+      "sound",
+      "audio",
+      "effect"
+    ],
+    "goal": "Effects and audio",
+    "steps": [
+      "Verify licenses",
+      " decouple cosmetic events",
+      " cap emitters and clean up"
+    ],
+    "tests": [
+      "repeat event",
+      "cancel",
+      "missing sound",
+      "simultaneous load"
+    ]
+  },
+  "matchmaking": {
+    "priority": 4,
+    "keywords": [
+      "match",
+      "party",
+      "lobby",
+      "arena",
+      "queue"
+    ],
+    "goal": "Matchmaking",
+    "steps": [
+      "Define group membership and transitions",
+      " validate consent",
+      " test teleport and disconnect"
+    ],
+    "tests": [
+      "full party",
+      "leader leaves",
+      "cancel",
+      "teleport fail"
+    ]
+  },
+  "progression": {
+    "priority": 4,
+    "keywords": [
+      "level",
+      "star",
+      "progression",
+      "quest",
+      "achievement"
+    ],
+    "goal": "Progression",
+    "steps": [
+      "Map limits and stat formulas",
+      " grant progress on server idempotently",
+      " test synthetic migrations"
+    ],
+    "tests": [
+      "max level",
+      "duplicate reward",
+      "migration",
+      "cancel quest"
+    ]
+  },
+  "architecture": {
+    "priority": 4,
+    "keywords": [
+      "service",
+      "module",
+      "architecture",
+      "config",
+      "registry"
+    ],
+    "goal": "Luau architecture",
+    "steps": [
+      "Map dependencies and interfaces",
+      " choose incremental changes",
+      " protect compatibility"
+    ],
+    "tests": [
+      "cycle",
+      "old contract",
+      "partial init",
+      "rollback"
+    ]
+  },
+  "release": {
+    "priority": 5,
+    "keywords": [
+      "release",
+      "changelog",
+      "deploy",
+      "build",
+      "wally",
+      "workflow"
+    ],
+    "goal": "Release engineering",
+    "steps": [
+      "Verify licenses, versions and CI",
+      " produce checksummed artifacts",
+      " separate preview and stable"
+    ],
+    "tests": [
+      "failed CI",
+      "wrong artifact",
+      "missing credentials",
+      "rollback"
+    ]
+  }
+}

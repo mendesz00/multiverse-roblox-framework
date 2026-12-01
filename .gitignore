@@ -9,3 +9,7 @@ ServerPackages/
 *.zip
 
 dist/
+
+__pycache__/
+*.pyc
+.skill-review/

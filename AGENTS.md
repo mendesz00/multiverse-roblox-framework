@@ -8,3 +8,5 @@ This is the independent public framework, not the private game.
 - Treat performance measurements as workload-specific; do not claim Roblox FPS or production readiness from Lune benchmarks.
 - Do not manufacture project stars, contributors, downloads, dependencies or eligibility evidence.
 - Keep Wally publication disabled until package review and maintainer authorization.
+
+- For Skill Forge changes run python3 skills/roblox-skill-forge/tests/test_forge.py; keep generated drafts and private profiles out of source control. Structural tests are not agent activation tests.

@@ -59,3 +59,7 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 30
+      - name: Validate Skill Forge
+        run: |
+          python3 skills/roblox-skill-forge/tests/test_forge.py
+          python3 skills/roblox-skill-forge/scripts/forge.py validate --skill skills/roblox-skill-forge

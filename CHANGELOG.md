@@ -11,3 +11,5 @@
 - Deterministic stress checks, threat model and reproducible benchmark script.
 
 - Interactive Studio training sample, property-based checks, community documentation and prerelease draft.
+
+- Roblox Skill Forge 1.1: offline Agent Skills drafts, 20 domains, custom workflows, bounded batch planning and automated Python checks.
