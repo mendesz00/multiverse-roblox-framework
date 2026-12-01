@@ -15,3 +15,8 @@ All APIs are intended for trusted code. None authorizes remote requests or persi
 - GridNoise.sample(x,z,seed): integer inputs bounded to +/- 1,000,000; deterministic value in [0,1). Not smooth terrain or cryptographic noise.
 
 Constructors reject malformed configurations. Modules use mutable instances; treat internal fields as private. No API stability is promised before 1.0.
+
+- Equipment.aggregate(base, equipped, catalog): computes additive stats using validated slot compatibility; caller validates ownership.
+- AnimationPlan.select(intents): ordered animation intents with name, priority, and active fields; first active intent wins ties. Does not load animation assets.
+- Spacing.step(x,z,tx,tz,distance,maxStep): bounded planar approach or retreat; does not handle collision or pathfinding.
+- GridLayout.columns(width,minCell,gap,maxColumns): returns column count and cell width for UI adapters.

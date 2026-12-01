@@ -11,4 +11,8 @@ return table.freeze({
     WorkQueue = require(script.WorkQueue),
     PhaseTracker = require(script.PhaseTracker),
     GridNoise = require(script.GridNoise),
+    Equipment = require(script.Equipment),
+    AnimationPlan = require(script.AnimationPlan),
+    Spacing = require(script.Spacing),
+    GridLayout = require(script.GridLayout),
 })

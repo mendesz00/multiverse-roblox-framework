@@ -32,6 +32,7 @@ jobs:
           lune --version
           lune run tests/run.luau
           lune run tests/expanded.luau
+          lune run tests/adapters.luau
       - name: Build demo and standalone package
         run: |
           rojo --version
