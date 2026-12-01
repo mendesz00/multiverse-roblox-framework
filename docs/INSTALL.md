@@ -17,6 +17,7 @@ lune run tests/expanded.luau
 lune run tests/adapters.luau
 lune run tests/hardening.luau
 lune run tests/integration.luau
+lune run tests/properties.luau
 ```
 
 The package has no runtime third-party dependencies. Do not import a demo into a live game. Wally publication remains disabled until its package validation and maintainer authentication are complete.

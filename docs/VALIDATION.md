@@ -7,3 +7,5 @@ The authoritative evidence for a specific commit is its GitHub Actions run, not 
 - On the second run, 100,000 queue push/drain iterations took 0.020201 seconds; 10,000 spatial queries plus index setup took 0.040830 seconds. These are recorded CI wall-clock measurements, not Roblox client FPS or performance guarantees.
 
 The current workflow also builds checksummed artifacts and runs an integration scenario. Inspect its latest result before relying on a newer commit. Studio Play, multiplayer, Wally registry publication and external adoption are not established by CI.
+
+- [Run 46768042885](https://github.com/mendesz00/multiverse-roblox-framework/actions/runs/46768042885): five suites, two builds and checksum-verified build artifact uploaded on 305120a. Latest changes need their own CI evidence.

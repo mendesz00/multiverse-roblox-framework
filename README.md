@@ -1,5 +1,9 @@
 # Multiverse Roblox Framework
 
+[![Luau validation](https://github.com/mendesz00/multiverse-roblox-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/mendesz00/multiverse-roblox-framework/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+[Quickstart em português](docs/QUICKSTART_PT_BR.md) · [Interactive demo](docs/DEMO.md) · [Community](docs/COMMUNITY.md)
+
 Experimental, dependency-free Luau primitives for Roblox game servers. Built independently; no private game source or assets are distributed. Licensed under MIT.
 
 ## Modules
@@ -30,7 +34,7 @@ Experimental, dependency-free Luau primitives for Roblox game servers. Built ind
 
 [Installation guide](docs/INSTALL.md) · [Validation evidence](docs/VALIDATION.md) · [Download CI builds](https://github.com/mendesz00/multiverse-roblox-framework/actions)
 
-Clone the repository. Run `rojo build demo.project.json -o demo.rbxlx` and open the resulting file in Roblox Studio; click Play and inspect Output. Or import the ModuleScripts into a server-only folder; keep the package entry point as its parent ModuleScript.
+The demo contains an interactive training construct with server-side checks, health phases and an in-memory reward. Studio validation is still pending. Clone the repository. Run `rojo build demo.project.json -o demo.rbxlx` and open the resulting file in Roblox Studio; click Play and inspect Output. Or import the ModuleScripts into a server-only folder; keep the package entry point as its parent ModuleScript.
 
 Run the test scripts with Lune:
 
@@ -40,6 +44,7 @@ lune run tests/expanded.luau
 lune run tests/adapters.luau
 lune run tests/hardening.luau
 lune run tests/integration.luau
+lune run tests/properties.luau
 ```
 
 See [security boundaries](docs/THREAT_MODEL.md) and [benchmark instructions](docs/BENCHMARKS.md). The CI workflow, if enabled, records results. See [usage](docs/USAGE.md), [API](docs/API.md), [limitations](docs/RELEASE_CHECKLIST.md), [contributing](CONTRIBUTING.md), [security](SECURITY.md).

@@ -9,3 +9,5 @@
 
 - Bounded queue implementation, fixed-timestep driver, spatial query index, status expiry and replay-window primitive.
 - Deterministic stress checks, threat model and reproducible benchmark script.
+
+- Interactive Studio training sample, property-based checks, community documentation and prerelease draft.
