@@ -1,0 +1,305 @@
+{
+  "arena": {
+    "title": "Arena",
+    "factories": [
+      "arena",
+      "combat",
+      "movement",
+      "security",
+      "qa"
+    ],
+    "actions": [
+      [
+        "strike",
+        "Strike training target"
+      ],
+      [
+        "guard",
+        "Guard"
+      ],
+      [
+        "reset",
+        "Restart round"
+      ]
+    ],
+    "summary": "Score three successful strikes while training; guard and restart are separate actions.",
+    "checks": [
+      [
+        "strike",
+        true,
+        1
+      ],
+      [
+        "guard",
+        true,
+        1
+      ],
+      [
+        "strike",
+        true,
+        2
+      ],
+      [
+        "strike",
+        true,
+        3
+      ],
+      [
+        "strike",
+        false,
+        3
+      ],
+      [
+        "reset",
+        true,
+        0
+      ]
+    ]
+  },
+  "raid": {
+    "title": "Raid",
+    "factories": [
+      "raid",
+      "boss",
+      "combat",
+      "loot",
+      "qa"
+    ],
+    "actions": [
+      [
+        "strike",
+        "Strike boss"
+      ],
+      [
+        "heal",
+        "Recover health"
+      ],
+      [
+        "reset",
+        "Restart encounter"
+      ]
+    ],
+    "summary": "Defeat a training boss, cross phases and earn exactly one token per encounter.",
+    "checks": [
+      [
+        "strike",
+        true,
+        75
+      ],
+      [
+        "strike",
+        true,
+        50
+      ],
+      [
+        "heal",
+        true,
+        50
+      ],
+      [
+        "strike",
+        true,
+        25
+      ],
+      [
+        "strike",
+        true,
+        0
+      ],
+      [
+        "strike",
+        false,
+        0
+      ],
+      [
+        "reset",
+        true,
+        100
+      ]
+    ]
+  },
+  "tycoon": {
+    "title": "Tycoon",
+    "factories": [
+      "bases",
+      "economy",
+      "equipment",
+      "persistence",
+      "security"
+    ],
+    "actions": [
+      [
+        "collect",
+        "Collect income"
+      ],
+      [
+        "upgrade",
+        "Buy upgrade"
+      ],
+      [
+        "reset",
+        "Restart prototype"
+      ]
+    ],
+    "summary": "Collect synthetic credits and buy bounded income upgrades.",
+    "checks": [
+      [
+        "upgrade",
+        false,
+        0
+      ],
+      [
+        "collect",
+        true,
+        5
+      ],
+      [
+        "collect",
+        true,
+        10
+      ],
+      [
+        "upgrade",
+        true,
+        0
+      ],
+      [
+        "collect",
+        true,
+        10
+      ],
+      [
+        "reset",
+        true,
+        0
+      ]
+    ]
+  },
+  "obby": {
+    "title": "Obby",
+    "factories": [
+      "movement",
+      "navigation",
+      "mobile",
+      "world",
+      "qa"
+    ],
+    "actions": [
+      [
+        "first",
+        "Checkpoint 1"
+      ],
+      [
+        "second",
+        "Checkpoint 2"
+      ],
+      [
+        "finish",
+        "Finish"
+      ],
+      [
+        "reset",
+        "Restart course"
+      ]
+    ],
+    "summary": "Validate ordered checkpoints; the example is a route prototype, not a full obstacle course.",
+    "checks": [
+      [
+        "second",
+        false,
+        0
+      ],
+      [
+        "first",
+        true,
+        1
+      ],
+      [
+        "first",
+        false,
+        1
+      ],
+      [
+        "finish",
+        false,
+        1
+      ],
+      [
+        "second",
+        true,
+        2
+      ],
+      [
+        "finish",
+        true,
+        3
+      ],
+      [
+        "reset",
+        true,
+        0
+      ]
+    ]
+  },
+  "exploration": {
+    "title": "Exploration",
+    "factories": [
+      "world",
+      "navigation",
+      "art",
+      "performance",
+      "design"
+    ],
+    "actions": [
+      [
+        "forest",
+        "Discover forest"
+      ],
+      [
+        "cave",
+        "Discover cave"
+      ],
+      [
+        "peak",
+        "Discover peak"
+      ],
+      [
+        "reset",
+        "Restart discoveries"
+      ]
+    ],
+    "summary": "Visit distinct markers and track unique discoveries in a small prototype.",
+    "checks": [
+      [
+        "forest",
+        true,
+        1
+      ],
+      [
+        "forest",
+        false,
+        1
+      ],
+      [
+        "cave",
+        true,
+        2
+      ],
+      [
+        "peak",
+        true,
+        3
+      ],
+      [
+        "peak",
+        false,
+        3
+      ],
+      [
+        "reset",
+        true,
+        0
+      ]
+    ]
+  }
+}

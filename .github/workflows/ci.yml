@@ -86,3 +86,25 @@ jobs:
           path: skill-dist/
           if-no-files-found: error
           retention-days: 30
+      - name: Test Project Forge and build all presets
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/project-forge/tests/test_project_forge.py
+          mkdir -p "$RUNNER_TEMP/project-forge-output" project-dist
+          for preset in arena raid tycoon obby exploration; do
+            output="$RUNNER_TEMP/project-forge-output/$preset"
+            python3 tools/project-forge/project_forge.py new --preset "$preset" --name "Training $preset" --output "$output"
+            (cd "$output" && lune run tests/run.luau && rojo build -o demo.rbxlx)
+            test -s "$output/demo.rbxlx"
+            (cd "$RUNNER_TEMP/project-forge-output" && zip -qr "$GITHUB_WORKSPACE/project-dist/$preset.zip" "$preset")
+            unzip -tq "project-dist/$preset.zip"
+          done
+          (cd project-dist && sha256sum *.zip > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+      - name: Upload generated project examples
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: project-forge-examples
+          path: project-dist/
+          if-no-files-found: error
+          retention-days: 30

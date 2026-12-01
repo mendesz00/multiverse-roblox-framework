@@ -10,6 +10,10 @@ Experimental, dependency-free Luau primitives for Roblox game servers. Built ind
 
 [Roblox Skill Forge](skills/roblox-skill-forge/README.md) — a portable meta-skill and offline generator for Claude Code and Codex, with 20 heuristic domains, [30 adaptive factory skills](skills/roblox-skill-forge/library/README.md), bounded batch generation and custom drafts. Review generated skills before installation. [Integration guide](docs/SKILL_FORGE.md).
 
+## Project generator
+
+[Roblox Project Forge](tools/project-forge/README.md) generates five isolated Rojo starter prototypes (arena, raid, tycoon, obby, exploration) with gameplay rules, server interactions, HUD, standalone tests and staged adaptive skills. No existing game is modified.
+
 ## Modules
 
 | Module | Purpose |

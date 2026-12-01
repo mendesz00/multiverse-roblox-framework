@@ -17,3 +17,5 @@
 - Skill Forge 1.2: 30 portable adaptive factory skills, specialized draft CLI and catalog-wide generation checks.
 
 - Skill Forge 1.2.1: selective factory export with checksum manifests, tamper checks, overwrite refusal and archive-install smoke test.
+
+- Project Forge 0.1: five standalone Roblox starter presets, generated tests, Rojo builds, HUD and staged skill packs.

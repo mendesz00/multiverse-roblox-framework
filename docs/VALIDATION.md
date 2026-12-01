@@ -13,3 +13,5 @@ The current workflow also builds checksummed artifacts and runs an integration s
 - [Run 46770221441](https://github.com/mendesz00/multiverse-roblox-framework/actions/runs/46770221441): six Luau suites and ten Python Skill Forge tests passed on f1bd0bf. The meta-skill structural validator passed; agent behavior remains unevaluated. Subsequent distribution changes require their own CI result.
 
 - [Run 46771917299](https://github.com/mendesz00/multiverse-roblox-framework/actions/runs/46771917299): six Luau suites and 12 Python tests passed on 65bec75, including structural checks and draft generation across all 30 factory profiles, repeated after package extraction. Agent activation remains unevaluated.
+
+- [Run 46772228827](https://github.com/mendesz00/multiverse-roblox-framework/actions/runs/46772228827): 20 Python tests and six Luau suites passed on 033e4cb, with selective skill export and package verification. Project Forge requires its own CI result.
