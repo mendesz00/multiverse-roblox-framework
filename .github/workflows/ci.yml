@@ -63,3 +63,24 @@ jobs:
         run: |
           python3 skills/roblox-skill-forge/tests/test_forge.py
           python3 skills/roblox-skill-forge/scripts/forge.py validate --skill skills/roblox-skill-forge
+      - name: Package portable Skill Forge
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p skill-dist "$RUNNER_TEMP/skill-package/roblox-skill-forge"
+          git archive HEAD skills/roblox-skill-forge | tar -x -C "$RUNNER_TEMP/skill-package"
+          mv "$RUNNER_TEMP/skill-package/skills/roblox-skill-forge/"* "$RUNNER_TEMP/skill-package/roblox-skill-forge/"
+          cp LICENSE "$RUNNER_TEMP/skill-package/roblox-skill-forge/LICENSE"
+          (cd "$RUNNER_TEMP/skill-package" && zip -qr "$GITHUB_WORKSPACE/skill-dist/roblox-skill-forge.zip" roblox-skill-forge)
+          unzip -t skill-dist/roblox-skill-forge.zip
+          mkdir -p "$RUNNER_TEMP/skill-install-check"
+          unzip -q skill-dist/roblox-skill-forge.zip -d "$RUNNER_TEMP/skill-install-check"
+          python3 "$RUNNER_TEMP/skill-install-check/roblox-skill-forge/tests/test_forge.py"
+          (cd skill-dist && sha256sum roblox-skill-forge.zip > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+      - name: Upload portable Skill Forge
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: roblox-skill-forge
+          path: skill-dist/
+          if-no-files-found: error
+          retention-days: 30

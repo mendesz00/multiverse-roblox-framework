@@ -25,3 +25,7 @@ Review and refine drafts before installation. A filename-based match is not sema
 Copie a pasta completa para o diretório do agente. Execute os comandos a partir da pasta da skill. O gerador cria drafts, nunca altera código do jogo ou instala skills automaticamente. A adaptação real exige análise do agente e testes comportamentais. Leia SKILL.md e references/quality.md.
 
 No Claude/Codex activation or Studio behavior is claimed until independently evaluated. MIT license of the repository applies.
+
+## Download a verified CI build
+
+Open [GitHub Actions](https://github.com/mendesz00/multiverse-roblox-framework/actions), choose a successful run for the desired commit, and download the roblox-skill-forge artifact. GitHub login may be required. Extract the artifact wrapper, verify the SHA-256 checksum of roblox-skill-forge.zip, then extract that ZIP and review the complete skill folder before copying it to the agent directory. CI runs the Python tests against the extracted portable package. Artifacts expire after 30 days; the source remains available at the commit. On Windows use Get-FileHash -Algorithm SHA256 and compare its output with SHA256SUMS.txt. On Linux use sha256sum -c SHA256SUMS.txt.
