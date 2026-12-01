@@ -6,7 +6,7 @@ A modular Luau toolkit for Roblox developers. The initial scope is small: reusab
 
 ## Quick start
 
-Copy the modules under `src/` into a ModuleScript folder in Roblox Studio, or use the included Rojo project to build a test place. See `docs/USAGE.md` for examples and `tests/run.luau` for runtime tests.
+Copy the modules under `src/` into a ModuleScript folder in ServerScriptService, or use the included Rojo project to build a test place. See [usage examples](docs/USAGE.md) and [runtime assertions](tests/run.luau).
 
 ## Roadmap
 
@@ -15,7 +15,7 @@ Copy the modules under `src/` into a ModuleScript folder in Roblox Studio, or us
 - [ ] Add deterministic combat primitives, NPC decision scoring and party management after separate design and testing.
 - [ ] Publish a tagged release after independent review.
 
-Contributions should address real use cases. See `CONTRIBUTING.md`.
+Contributions should address real use cases. See [CONTRIBUTING](CONTRIBUTING.md) and [SECURITY](SECURITY.md).
 
 ## Português
 

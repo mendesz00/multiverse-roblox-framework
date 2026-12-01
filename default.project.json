@@ -1,0 +1,12 @@
+{
+  "name": "MultiverseFramework",
+  "tree": {
+    "$className": "DataModel",
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "MultiverseFramework": {
+        "$path": "src"
+      }
+    }
+  }
+}
