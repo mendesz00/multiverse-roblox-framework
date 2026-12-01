@@ -34,3 +34,5 @@ Thirty independently generalized Roblox workflows. Each folder contains a comple
 - [Terrain, biomes and streaming](roblox-factory-world/SKILL.md)
 
 Install only the factories you need by copying their individual folders into .claude/skills or .agents/skills after review. Keep the main Roblox Skill Forge installed for its CLI; do not copy all factories blindly. The library itself is a catalog, not an automatically activated set.
+
+Use Skill Forge 1.2 or newer for factory-specific CLI generation; earlier Forge versions do not implement `factory:DOMAIN`. For selective distribution see the pack.py export and verify commands in the main README.

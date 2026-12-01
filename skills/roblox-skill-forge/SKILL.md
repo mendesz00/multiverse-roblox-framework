@@ -3,7 +3,7 @@ name: roblox-skill-forge
 description: Create, audit, adapt and version project-specific Agent Skills for Roblox games in Luau, Studio, Rojo and related workflows. Use when a Roblox project needs reusable skills, coverage planning, skill improvements or evidence-based regression guidance.
 compatibility: Agent Skills clients; optional scripts require Python 3.10 or newer, no external dependencies.
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 # Roblox Skill Forge
 
@@ -37,3 +37,5 @@ Report inspected evidence, selected domains, created files, validation results, 
 ## Advanced factory catalog
 
 Use `python scripts/forge.py factories` and [the library index](library/README.md) to find a focused workflow. Generate with `--domain factory:DOMAIN --slug UNIQUE-WORKFLOW --goal "Verified recurring need"`. The 30 factory skills carry targeted diagnostic inputs, acceptance cases and boundaries. Review and install only the necessary skills; avoid duplicate triggers.
+
+For selective distribution, use `python scripts/pack.py export --output REVIEW-PACK --factory DOMAIN` and `python scripts/pack.py verify --output REVIEW-PACK`. Review the staged files before copying. Never treat a matching checksum as permission to activate a skill.

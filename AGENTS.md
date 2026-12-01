@@ -9,4 +9,4 @@ This is the independent public framework, not the private game.
 - Do not manufacture project stars, contributors, downloads, dependencies or eligibility evidence.
 - Keep Wally publication disabled until package review and maintainer authorization.
 
-- For Skill Forge changes run python3 skills/roblox-skill-forge/tests/test_forge.py; keep generated drafts and private profiles out of source control. Structural tests are not agent activation tests.
+- For Skill Forge changes run python3 -m unittest discover -s skills/roblox-skill-forge/tests -v; keep generated drafts and private profiles out of source control. Structural tests are not agent activation tests.

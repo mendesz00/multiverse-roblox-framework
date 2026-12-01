@@ -15,3 +15,5 @@
 - Roblox Skill Forge 1.1: offline Agent Skills drafts, 20 domains, custom workflows, bounded batch planning and automated Python checks.
 
 - Skill Forge 1.2: 30 portable adaptive factory skills, specialized draft CLI and catalog-wide generation checks.
+
+- Skill Forge 1.2.1: selective factory export with checksum manifests, tamper checks, overwrite refusal and archive-install smoke test.

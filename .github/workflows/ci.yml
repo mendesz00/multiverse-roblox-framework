@@ -61,7 +61,7 @@ jobs:
           retention-days: 30
       - name: Validate Skill Forge
         run: |
-          python3 skills/roblox-skill-forge/tests/test_forge.py
+          python3 -m unittest discover -s skills/roblox-skill-forge/tests -v
           python3 skills/roblox-skill-forge/scripts/forge.py validate --skill skills/roblox-skill-forge
       - name: Package portable Skill Forge
         shell: bash
@@ -75,7 +75,9 @@ jobs:
           unzip -t skill-dist/roblox-skill-forge.zip
           mkdir -p "$RUNNER_TEMP/skill-install-check"
           unzip -q skill-dist/roblox-skill-forge.zip -d "$RUNNER_TEMP/skill-install-check"
-          python3 "$RUNNER_TEMP/skill-install-check/roblox-skill-forge/tests/test_forge.py"
+          python3 -m unittest discover -s "$RUNNER_TEMP/skill-install-check/roblox-skill-forge/tests" -v
+          python3 "$RUNNER_TEMP/skill-install-check/roblox-skill-forge/scripts/pack.py" export --output "$RUNNER_TEMP/selected-factories" --factory combat --factory qa
+          python3 "$RUNNER_TEMP/skill-install-check/roblox-skill-forge/scripts/pack.py" verify --output "$RUNNER_TEMP/selected-factories"
           (cd skill-dist && sha256sum roblox-skill-forge.zip > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
       - name: Upload portable Skill Forge
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
