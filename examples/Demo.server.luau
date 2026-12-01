@@ -1,0 +1,10 @@
+-- Studio smoke test; this demo creates no remotes or persistent data.
+local framework = require(script.Parent.MultiverseFramework)
+local inventory = framework.Inventory.new(10)
+assert(inventory:add("potion", 3))
+local machine = framework.StateMachine.new("idle", {idle = {start = "active"}, active = {stop = "idle"}})
+assert(machine:dispatch("start"))
+assert(framework.Combat.damage(100, 100) == 50)
+local party = framework.Party.new(1, 3)
+assert(party:add(1, 2))
+print("[Multiverse] demo smoke assertions passed")

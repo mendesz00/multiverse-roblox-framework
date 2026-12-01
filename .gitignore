@@ -4,3 +4,6 @@
 *.rbxmx
 .env
 .env.*
+Packages/
+ServerPackages/
+*.zip

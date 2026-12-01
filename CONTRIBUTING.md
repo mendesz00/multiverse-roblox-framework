@@ -1,5 +1,5 @@
 # Contributing
 
-The project is experimental. Before opening a pull request, describe the use case, keep changes small, add deterministic tests, and document failure cases. Do not submit proprietary game code, protected assets, credentials or third-party material without redistribution permission. Licensing is pending maintainer approval; contact the maintainer before contributing code intended for redistribution.
+Open an issue describing the use case and reproduction steps. Keep changes focused, add deterministic assertions for success and failure, document the API and run both test scripts before proposing a pull request. Contributions must be yours to distribute under the MIT license. Never include proprietary game code, protected assets, credentials or third-party material without permission.
 
-Do not create fake stars, accounts, downloads, pull requests or issues to inflate project metrics.
+No fake stars, accounts, downloads, pull requests or issues. Maintainers review changes for correctness, compatibility and security. Real usage feedback is welcome.

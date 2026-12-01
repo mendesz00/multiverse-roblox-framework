@@ -1,0 +1,12 @@
+[package]
+name = "mendesz00/multiverse-roblox-framework"
+version = "0.1.0"
+description = "Composable Luau game server primitives"
+license = "MIT"
+realm = "server"
+registry = "https://github.com/UpliftGames/wally-index"
+repository = "https://github.com/mendesz00/multiverse-roblox-framework"
+exclude = ["tests", "docs", "examples", "demo.project.json", "rokit.toml"]
+private = true
+
+[dependencies]

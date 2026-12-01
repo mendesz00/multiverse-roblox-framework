@@ -1,0 +1,17 @@
+# API reference
+
+All APIs are intended for trusted code. None authorizes remote requests or persists data.
+
+- Cooldown.new(duration, clock?): tryAcquire(key) returns accepted, remaining; remaining(key); clear(key); prune().
+- RateLimiter.new(capacity, refillPerSecond, clock?): allow(key, cost?) returns accepted, retrySeconds; clear(key). Clear departing players.
+- StateMachine.new(initial, transitions): getState(); dispatch(event) returns accepted, newState, previousState when successful.
+- Combat.damage(attack, defense, multiplier?): finite nonnegative damage. Combat.apply(health, maxHealth, damage) returns remaining, applied, defeated.
+- UtilityAI.choose(actions, context): ordered array of {id, score(context), eligible?(context)}; returns id, score or nil. Callbacks must be pure and non-yielding.
+- Inventory.new(capacity): add(id, quantity), remove(id, quantity), snapshot(). In-memory, not transactional across stores.
+- Party.new(leader, capacity): add(actor, member), leave(member), snapshot(). Caller verifies consent, global membership and session ownership.
+- WeightedChoice.pick(entries, random): array of {id, weight}, random returns [0,1). No cryptographic randomness or pity system.
+- WorkQueue.new(capacity): push(job), size(), drain(limit) returns processed, errors. Jobs must not yield. Limit counts jobs, not elapsed time.
+- PhaseTracker.new(descendingThresholds): update(healthFraction) returns current phase and crossed phases. Healing does not rewind.
+- GridNoise.sample(x,z,seed): integer inputs bounded to +/- 1,000,000; deterministic value in [0,1). Not smooth terrain or cryptographic noise.
+
+Constructors reject malformed configurations. Modules use mutable instances; treat internal fields as private. No API stability is promised before 1.0.

@@ -1,0 +1,15 @@
+{
+  "name": "MultiverseDemo",
+  "tree": {
+    "$className": "DataModel",
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "MultiverseFramework": {
+        "$path": "src"
+      },
+      "Demo": {
+        "$path": "examples/Demo.server.luau"
+      }
+    }
+  }
+}

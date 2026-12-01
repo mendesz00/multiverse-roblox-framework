@@ -1,22 +1,33 @@
 # Multiverse Roblox Framework
 
-A modular Luau toolkit for Roblox developers. The initial scope is small: reusable cooldown management, finite-state machines and server-side rate limiting.
+Experimental, dependency-free Luau primitives for Roblox game servers. Built independently; no private game source or assets are distributed. Licensed under MIT.
 
-**Status:** experimental / pre-release. No production-readiness or performance claims are made. The project is publicly visible; redistribution licensing is pending maintainer approval. No source code, assets, identifiers or configuration from any private game are included.
+## Modules
 
-## Quick start
+| Module | Purpose |
+| --- | --- |
+| Cooldown | Per-key action deadlines |
+| RateLimiter | Per-key token buckets |
+| StateMachine | Deterministic event transitions |
+| Combat | Damage and health math |
+| UtilityAI | Deterministic utility action selection |
+| Inventory | Bounded stack inventory |
+| Party | In-memory membership and leadership |
+| WeightedChoice | Weighted selection with injected random source |
+| WorkQueue | Bounded FIFO work per tick |
+| PhaseTracker | Monotonic boss phase transitions |
+| GridNoise | Seeded integer-grid noise sample |
 
-Copy the modules under `src/` into a ModuleScript folder in ServerScriptService, or use the included Rojo project to build a test place. See [usage examples](docs/USAGE.md) and [runtime assertions](tests/run.luau).
+## Start
 
-## Roadmap
+Clone the repository. Run `rojo build demo.project.json -o demo.rbxlx` and open the resulting file in Roblox Studio; click Play and inspect Output. Or import the ModuleScripts into a server-only folder; keep the package entry point as its parent ModuleScript.
 
-- [ ] Validate the first modules in Luau and Roblox Studio.
-- [ ] Document and approve an explicit open-source license before redistribution.
-- [ ] Add deterministic combat primitives, NPC decision scoring and party management after separate design and testing.
-- [ ] Publish a tagged release after independent review.
+Run `lune run tests/run.luau` and `lune run tests/expanded.luau` with a compatible Lune runtime. The CI workflow, if enabled, records results. See [usage](docs/USAGE.md), [API](docs/API.md), [limitations](docs/RELEASE_CHECKLIST.md), [contributing](CONTRIBUTING.md), [security](SECURITY.md).
 
-Contributions should address real use cases. See [CONTRIBUTING](CONTRIBUTING.md) and [SECURITY](SECURITY.md).
+Wally metadata is prepared but publishing is disabled until package validation and maintainer authentication. Do not assume the package is available on a registry.
 
 ## Português
 
-Biblioteca modular em Luau para Roblox. Versão experimental, independente de jogos privados. A primeira etapa prioriza componentes pequenos, configuráveis e testáveis. A licença ainda depende da aprovação do mantenedor.
+Biblioteca experimental com 11 componentes Luau independentes para servidores Roblox. Sem dependências de terceiros no código da biblioteca. A demo Rojo e os testes devem ser executados antes de uso em produção. Não é um motor AAA completo: são componentes pequenos para construir sistemas maiores.
+
+[Guia de uso e contribuições](docs/USAGE.md) · [Licença MIT](LICENSE)
