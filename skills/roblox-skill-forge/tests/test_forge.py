@@ -69,4 +69,23 @@ class ForgeTests(unittest.TestCase):
         except OSError: self.skipTest("symlinks unavailable")
         self.assertEqual(f.scan(self.game)["domains"]["combat"],1)
 
+    def test_factory_library(self):
+        self.assertEqual(len(f.FACTORIES),30)
+        folders=[x for x in (root/"library").iterdir() if x.is_dir()]
+        self.assertEqual(len(folders),30)
+        for key, cfg in f.FACTORIES.items():
+            factory=root/"library"/("roblox-factory-"+key)
+            self.assertEqual(f.validate(factory)["structure"],"passed")
+            draft=f.create(self.game,self.out,"factory:"+key,"Review a recurring issue","review-"+key)
+            body=(draft/"SKILL.md").read_text()
+            self.assertIn(cfg["avoid"],body)
+            self.assertIn(cfg["inputs"],body)
+            for case in cfg["tests"]: self.assertIn(case,body)
+            self.assertNotIn("PRIVATE SENTINEL",body)
+            self.assertEqual(f.validate(draft)["structure"],"passed")
+    def test_factory_requires_scope(self):
+        with self.assertRaises(ValueError): f.create(self.game,self.out,"factory:combat")
+        with self.assertRaises(ValueError): f.create(self.game,self.out,"factory:unknown","test","x")
+        with self.assertRaises(ValueError): f.create(self.game,self.out,"factory:combat","test","../escape")
+
 if __name__=="__main__": unittest.main(verbosity=2)

@@ -8,7 +8,7 @@ Experimental, dependency-free Luau primitives for Roblox game servers. Built ind
 
 ## AI developer toolkit
 
-[Roblox Skill Forge](skills/roblox-skill-forge/README.md) — a portable meta-skill and offline generator for Claude Code and Codex, with 20 specialized domains, bounded batch generation and custom drafts. Review generated skills before installation. [Integration guide](docs/SKILL_FORGE.md).
+[Roblox Skill Forge](skills/roblox-skill-forge/README.md) — a portable meta-skill and offline generator for Claude Code and Codex, with 20 heuristic domains, [30 adaptive factory skills](skills/roblox-skill-forge/library/README.md), bounded batch generation and custom drafts. Review generated skills before installation. [Integration guide](docs/SKILL_FORGE.md).
 
 ## Modules
 

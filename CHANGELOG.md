@@ -13,3 +13,5 @@
 - Interactive Studio training sample, property-based checks, community documentation and prerelease draft.
 
 - Roblox Skill Forge 1.1: offline Agent Skills drafts, 20 domains, custom workflows, bounded batch planning and automated Python checks.
+
+- Skill Forge 1.2: 30 portable adaptive factory skills, specialized draft CLI and catalog-wide generation checks.

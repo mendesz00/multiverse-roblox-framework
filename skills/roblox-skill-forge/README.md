@@ -1,4 +1,4 @@
-# Roblox Skill Forge 1.1
+# Roblox Skill Forge 1.2
 
 Portable meta-skill and offline draft generator for Roblox development. This repository edition is an evolved implementation of the original V1 ZIP, with batch planning and stronger output boundaries. It has 20 domains, custom workflows, deterministic filename-only scanning and structural validation. No source file content is read. The generator neither executes game code nor accesses the network.
 
@@ -29,3 +29,7 @@ No Claude/Codex activation or Studio behavior is claimed until independently eva
 ## Download a verified CI build
 
 Open [GitHub Actions](https://github.com/mendesz00/multiverse-roblox-framework/actions), choose a successful run for the desired commit, and download the roblox-skill-forge artifact. GitHub login may be required. Extract the artifact wrapper, verify the SHA-256 checksum of roblox-skill-forge.zip, then extract that ZIP and review the complete skill folder before copying it to the agent directory. CI runs the Python tests against the extracted portable package. Artifacts expire after 30 days; the source remains available at the commit. On Windows use Get-FileHash -Algorithm SHA256 and compare its output with SHA256SUMS.txt. On Linux use sha256sum -c SHA256SUMS.txt.
+
+## Adaptive factory library (30)
+
+[Browse the portable catalog](library/README.md). List factories with `python scripts/forge.py factories`. Generate a specialized draft with `python scripts/forge.py generate --project PATH --output REVIEW --domain factory:combat --slug hit-window-review --goal "Audit recurring hit-window regression"`. Factory drafts include domain procedures, diagnostic inputs, failure cases and domain boundaries. The 20 original heuristic domains remain available separately. Select only relevant factories; structural tests do not establish agent activation.

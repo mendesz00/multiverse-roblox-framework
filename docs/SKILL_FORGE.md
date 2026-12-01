@@ -7,3 +7,5 @@ Installation targets: .claude/skills and .agents/skills. Copy the complete skill
 Sources: https://developers.openai.com/api/reference/cli, https://developers.openai.com/plugins/build/skills, https://code.claude.com/docs/en/skills, https://agentskills.io/specification.
 
 The framework does not provide an MCP server, autonomous training or background execution. No private game code or project profile is distributed.
+
+Version 1.2 adds 30 portable factory workflows, each with explicit diagnostic inputs, domain procedure and evaluation cases. The CLI supports `factory:DOMAIN` alongside the original 20 domains. All public examples use generic project contracts, not private source or identifiers.

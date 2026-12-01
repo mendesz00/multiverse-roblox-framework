@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((ROOT / "assets/domains.json").read_text(encoding="utf-8"))
+FACTORIES = json.loads((ROOT / "assets/factories.json").read_text(encoding="utf-8"))
 SKIP = {".git", ".claude", ".agents", "node_modules", "packages", "serverpackages",
         "vendor", "dist", "build", "backups", "secrets", "credentials", "__pycache__"}
 NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -96,7 +97,13 @@ def validate(skill):
 
 def create(project, output, domain, goal=None, slug=None, profile=None):
     base = output_base(project, output)
-    if domain == "custom":
+    if domain.startswith("factory:"):
+        key = domain.split(":", 1)[1]
+        if key not in FACTORIES or not slug or not goal:
+            raise ValueError("Factory requires known domain, unique slug and goal")
+        name = safe_name("roblox-"+safe_name(slug))
+        cfg = FACTORIES[key]
+    elif domain == "custom":
         if not slug or not goal:
             raise ValueError("Custom requires slug and goal")
         name = safe_name("roblox-"+safe_name(slug))
@@ -121,6 +128,8 @@ def create(project, output, domain, goal=None, slug=None, profile=None):
              "## Procedure", "Inspect source of truth, agent rules, tools and permitted scope."]
     lines += [f"{i}. {step.strip()}." for i,step in enumerate(cfg["steps"],1)]
     lines += ["", "## Acceptance checks"] + ["- "+case for case in cfg["tests"]]
+    if "avoid" in cfg:
+        lines += ["", "## Domain boundary", cfg["avoid"], "", "## Diagnostic inputs", cfg["inputs"]]
     lines += ["", "## Required safeguards", "- Preserve original files and review diff; do not publish without authorization.",
               "- Keep authority on the server. No third-party exploits or private asset redistribution.",
               "- Verify official APIs and record evidence. Missing tools or runtime tests remain pending.",
@@ -148,8 +157,9 @@ def main():
     sub = parser.add_subparsers(dest="action",required=True)
     s=sub.add_parser("scan"); s.add_argument("--project",required=True); s.add_argument("--report")
     s=sub.add_parser("plan"); s.add_argument("--profile",required=True); s.add_argument("--limit",type=int,default=8)
-    s=sub.add_parser("generate"); s.add_argument("--project",required=True); s.add_argument("--output",required=True); s.add_argument("--domain",choices=[*CATALOG,"custom"],required=True); s.add_argument("--goal"); s.add_argument("--slug")
+    s=sub.add_parser("generate"); s.add_argument("--project",required=True); s.add_argument("--output",required=True); s.add_argument("--domain",choices=[*CATALOG,"custom",*("factory:"+k for k in FACTORIES)],required=True); s.add_argument("--goal"); s.add_argument("--slug")
     s=sub.add_parser("batch"); s.add_argument("--project",required=True); s.add_argument("--output",required=True); s.add_argument("--limit",type=int,default=8)
+    sub.add_parser("factories")
     s=sub.add_parser("validate"); s.add_argument("--skill",required=True)
     a=parser.parse_args()
     try:
@@ -162,6 +172,7 @@ def main():
                 with report.open("x",encoding="utf-8") as f: json.dump(result,f,indent=2)
         elif a.action=="plan": result=plan(json.loads(Path(a.profile).read_text(encoding="utf-8")),a.limit)
         elif a.action=="generate": result={"created":str(create(a.project,a.output,a.domain,a.goal,a.slug)),"status":"draft"}
+        elif a.action=="factories": result={"factories":[{"id":k,"goal":v["goal"]} for k,v in sorted(FACTORIES.items())]}
         elif a.action=="batch": result={"created":batch(a.project,a.output,a.limit),"status":"draft"}
         else: result=validate(a.skill)
         print(json.dumps(result,ensure_ascii=False,indent=2))
