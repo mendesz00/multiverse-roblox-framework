@@ -18,3 +18,5 @@ Validate authorization, ownership, range, types and game state independently. Cl
 Run standalone checks: `lune run tests/hardening.luau` in addition to `lune run tests/run.luau` `lune run tests/expanded.luau` and `lune run tests/adapters.luau`. See API.md for each component and RELEASE_CHECKLIST.md for unverified steps.
 
 Para testar: abra a demo em um place separado, use Play e confira a janela Output. Não execute em um jogo de produção antes de validar todos os contratos.
+
+See INSTALL.md for the five-script test sequence and compiled artifacts. The integration test exercises a deterministic training encounter, not Roblox networking.

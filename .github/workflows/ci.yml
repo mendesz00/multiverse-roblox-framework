@@ -34,6 +34,7 @@ jobs:
           lune run tests/expanded.luau
           lune run tests/adapters.luau
           lune run tests/hardening.luau
+          lune run tests/integration.luau
       - name: Record reproducible benchmark output
         run: lune run benchmarks/run.luau
       - name: Build demo and standalone package
@@ -43,3 +44,17 @@ jobs:
           rojo build default.project.json -o "$RUNNER_TEMP/framework.rbxmx"
           test -s "$RUNNER_TEMP/demo.rbxlx"
           test -s "$RUNNER_TEMP/framework.rbxmx"
+      - name: Assemble checksummed build
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cp "$RUNNER_TEMP/demo.rbxlx" "$RUNNER_TEMP/framework.rbxmx" LICENSE dist/
+          (cd dist && sha256sum demo.rbxlx framework.rbxmx LICENSE > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: framework-build
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30

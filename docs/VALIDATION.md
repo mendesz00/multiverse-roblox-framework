@@ -1,0 +1,9 @@
+# Validation evidence
+
+The authoritative evidence for a specific commit is its GitHub Actions run, not an unchecked claim in a README.
+
+- [Run 46767323600](https://github.com/mendesz00/multiverse-roblox-framework/actions/runs/46767323600): three test scripts and two Rojo builds passed on b901708.
+- [Run 46767800734](https://github.com/mendesz00/multiverse-roblox-framework/actions/runs/46767800734): four test scripts, benchmarks and two Rojo builds passed on 5c553d7.
+- On the second run, 100,000 queue push/drain iterations took 0.020201 seconds; 10,000 spatial queries plus index setup took 0.040830 seconds. These are recorded CI wall-clock measurements, not Roblox client FPS or performance guarantees.
+
+The current workflow also builds checksummed artifacts and runs an integration scenario. Inspect its latest result before relying on a newer commit. Studio Play, multiplayer, Wally registry publication and external adoption are not established by CI.
