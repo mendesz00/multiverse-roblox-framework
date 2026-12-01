@@ -1,0 +1,41 @@
+name: Luau validation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install pinned Lune and Rojo binaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="$RUNNER_TEMP/multiverse-tools"
+          mkdir -p "$tools"
+          curl --fail --location --retry 3 -o "$tools/lune.zip" https://github.com/lune-org/lune/releases/download/v0.11.1/lune-0.11.1-linux-x86_64.zip
+          echo "39859282ce677fce19e6eb45c37596a90a25c324c95b4e7e02d428b6cae294a1  $tools/lune.zip" | sha256sum -c -
+          curl --fail --location --retry 3 -o "$tools/rojo.zip" https://github.com/rojo-rbx/rojo/releases/download/v7.7.1/rojo-7.7.1-linux-x86_64.zip
+          echo "00feb4fa0829a1dd72b49df2639da519a352bfe13cadcd83969e2ba2bb5693c4  $tools/rojo.zip" | sha256sum -c -
+          unzip -o "$tools/lune.zip" -d "$tools"
+          unzip -o "$tools/rojo.zip" -d "$tools"
+          chmod +x "$tools/lune" "$tools/rojo"
+          echo "$tools" >> "$GITHUB_PATH"
+      - name: Run unit assertions
+        run: |
+          lune --version
+          lune run tests/run.luau
+          lune run tests/expanded.luau
+      - name: Build demo and standalone package
+        run: |
+          rojo --version
+          rojo build demo.project.json -o "$RUNNER_TEMP/demo.rbxlx"
+          rojo build default.project.json -o "$RUNNER_TEMP/framework.rbxmx"
+          test -s "$RUNNER_TEMP/demo.rbxlx"
+          test -s "$RUNNER_TEMP/framework.rbxmx"
