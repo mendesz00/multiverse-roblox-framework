@@ -125,3 +125,19 @@ jobs:
           path: studio-dist/
           if-no-files-found: error
           retention-days: 30
+      - name: Test MCP server and package developer catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/mcp-server/tests/test_server.py
+          mkdir -p mcp-dist
+          cp tools/mcp-server/server.py tools/mcp-server/catalog.json tools/mcp-server/README.md docs/catalog.html LICENSE mcp-dist/
+          (cd mcp-dist && sha256sum server.py catalog.json README.md catalog.html LICENSE > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+          python3 -c 'import json; from pathlib import Path; from html.parser import HTMLParser; p=Path("docs/catalog.html"); ids=[]; exec("class Parser(HTMLParser):\n def handle_starttag(self,tag,attrs):\n  if tag==\"article\": ids.append(dict(attrs)[\"data-id\"])"); Parser().feed(p.read_text()); assert len(ids)==30 and set(ids)==set(json.loads(Path("tools/mcp-server/catalog.json").read_text())["factories"])'
+      - name: Upload MCP and offline catalog
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mcp-and-skill-directory
+          path: mcp-dist/
+          if-no-files-found: error
+          retention-days: 30

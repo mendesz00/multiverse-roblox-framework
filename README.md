@@ -18,6 +18,10 @@ Experimental, dependency-free Luau primitives for Roblox game servers. Built ind
 
 [Multiverse Studio Inspector](tools/studio-plugin/README.md) provides a local read-only docked inventory and catalog. No source or project data is uploaded or modified. Download its CI-built model and validate installation in an isolated Studio project.
 
+## MCP and skill directory
+
+[Multiverse MCP Server](tools/mcp-server/README.md) exposes five read-only catalog tools via local stdio. [Interactive skill directory](docs/catalog.html) is an offline searchable HTML page; download and open locally. Neither installs skills or accesses game data.
+
 ## Modules
 
 | Module | Purpose |

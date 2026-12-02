@@ -21,3 +21,5 @@
 - Project Forge 0.1: five standalone Roblox starter presets, generated tests, Rojo builds, HUD and staged skill packs.
 
 - Studio Inspector 0.1: local docked plugin, bounded structural inventory, static product catalog, standalone audit tests and checksummed model build.
+
+- MCP server 0.1: five read-only stdio tools, handshake and transport tests; offline searchable skill directory.

@@ -14,3 +14,5 @@ This is the independent public framework, not the private game.
 - Project Forge: run tools/project-forge/tests/test_project_forge.py and generate/build all five presets in disposable directories; do not modify existing games or auto-install staged skills.
 
 - Studio Inspector: run lune run tools/studio-plugin/tests/run.luau and compile the plugin model. Keep it read-only, no source reads, HTTP, place mutations or persistent reports. Manual Studio installation remains a separate gate.
+
+- MCP: run python3 tools/mcp-server/tests/test_server.py. No execution, network, arbitrary paths or project writes. Keep static catalogs in sync and distinguish handshake tests from real host compatibility.

@@ -1,0 +1,569 @@
+{
+  "schema": 1,
+  "modules": [
+    "AnimationPlan",
+    "Combat",
+    "Cooldown",
+    "Equipment",
+    "FixedStep",
+    "GridLayout",
+    "GridNoise",
+    "Inventory",
+    "Party",
+    "PhaseTracker",
+    "RateLimiter",
+    "ReplayWindow",
+    "Spacing",
+    "SpatialHash",
+    "StateMachine",
+    "StatusEffects",
+    "UtilityAI",
+    "WeightedChoice",
+    "WorkQueue"
+  ],
+  "factories": {
+    "ai": {
+      "goal": "Tactical NPC decisions",
+      "inputs": "NPC role, target state, cooldowns, distance, CPU budget",
+      "steps": [
+        "Map sensing and decisions",
+        "introduce stable scoring and hysteresis",
+        "stagger updates and measure target switches"
+      ],
+      "tests": [
+        "Dead target",
+        "loss of line of sight",
+        "cooldown unavailable",
+        "simultaneous teams"
+      ],
+      "avoid": "Never let NPCs bypass cooldown or read hidden input"
+    },
+    "animation": {
+      "goal": "Rigging and animation",
+      "inputs": "Rig hierarchy, rest pose, joints, weights, markers and clips",
+      "steps": [
+        "Compare rigs",
+        "validate joint transforms and weights",
+        "specify track priority, markers and interruption cleanup"
+      ],
+      "tests": [
+        "Respawn",
+        "interrupted attack",
+        "missing marker",
+        "speed change"
+      ],
+      "avoid": "Never invent asset IDs or claim upload without proof"
+    },
+    "arena": {
+      "goal": "Competitive arena matches",
+      "inputs": "Match states, teams, spectator rules, win condition and timeout",
+      "steps": [
+        "Specify allowed transitions and exactly-once finish",
+        "test concurrent participants and clean up spectators"
+      ],
+      "tests": [
+        "Disconnect",
+        "tie",
+        "simultaneous defeat",
+        "spectator exit"
+      ],
+      "avoid": "Solo tests do not prove multiplayer"
+    },
+    "art": {
+      "goal": "Art direction and lighting",
+      "inputs": "Palette, original references, device targets and render budget",
+      "steps": [
+        "Create a comparison scene",
+        "evaluate lighting, materials and contrast with fixed camera",
+        "test lower quality settings"
+      ],
+      "tests": [
+        "Day and night",
+        "dark area",
+        "mobile readability",
+        "repeated material"
+      ],
+      "avoid": "Do not copy protected visual identity or promise AAA quality"
+    },
+    "bases": {
+      "goal": "Player bases and conveyors",
+      "inputs": "Layout, capacity, unlocks, routes, ownership and collision",
+      "steps": [
+        "Map existing geometry and item flow",
+        "simulate occupancy",
+        "test authorized access and throughput"
+      ],
+      "tests": [
+        "Full base",
+        "simultaneous acquisition",
+        "elevator",
+        "respawn"
+      ],
+      "avoid": "Preserve existing geometry and routes unless approved"
+    },
+    "boss": {
+      "goal": "Boss encounters and phases",
+      "inputs": "Attack timeline, damage volume, reaction window and phase state",
+      "steps": [
+        "Align telegraphs and authoritative volumes",
+        "define thresholds, cooldowns, interrupts and reset"
+      ],
+      "tests": [
+        "Edge of hit area",
+        "death during transition",
+        "multiple players",
+        "phase skip"
+      ],
+      "avoid": "Difficulty must not be justified only by increasing health"
+    },
+    "combat": {
+      "goal": "Melee combat and hit validation",
+      "inputs": "Attack identity, startup/active/recovery, authority and latency",
+      "steps": [
+        "Trace input to server validation and reaction",
+        "define hit window, deduplication, cancellation and recovery",
+        "compare collision queries"
+      ],
+      "tests": [
+        "Out of range",
+        "simultaneous hits",
+        "parry boundary",
+        "interrupted combo"
+      ],
+      "avoid": "Never accept client damage or change unrelated attacks"
+    },
+    "design": {
+      "goal": "Game design and live operations",
+      "inputs": "Core loop, objectives, rewards, difficulty, accessibility and available evidence",
+      "steps": [
+        "Map player journey",
+        "propose measurable hypotheses",
+        "simulate rewards and test onboarding",
+        "verify claims"
+      ],
+      "tests": [
+        "Repeated quest",
+        "invalid recipe",
+        "new player",
+        "skipped tutorial"
+      ],
+      "avoid": "No fabricated retention metrics or manipulative design"
+    },
+    "devops": {
+      "goal": "Git and continuous integration",
+      "inputs": "Current SHA, changed paths, toolchain, licenses and acceptance checks",
+      "steps": [
+        "Review branch and diff",
+        "run isolated checks",
+        "pin reviewed dependencies",
+        "document recovery"
+      ],
+      "tests": [
+        "Merge conflict",
+        "missing license",
+        "lint failure",
+        "rollback"
+      ],
+      "avoid": "No force push, opaque installer or automatic production deployment"
+    },
+    "economy": {
+      "goal": "Game economy and unlocks",
+      "inputs": "Currency sources/sinks, prices, eligibility and synthetic test balances",
+      "steps": [
+        "Simulate stages and acquisition times",
+        "validate server-side transactions and rollback"
+      ],
+      "tests": [
+        "Concurrent purchase",
+        "exact balance",
+        "cap",
+        "ineligible unlock"
+      ],
+      "avoid": "Never touch production balances or real-money transactions"
+    },
+    "equipment": {
+      "goal": "Equipment and inventory",
+      "inputs": "Item identities, slots, attributes, acquisition, ownership and persistence",
+      "steps": [
+        "Trace equip/unequip",
+        "validate ownership and compatibility",
+        "calculate bonuses once",
+        "test transactional failure"
+      ],
+      "tests": [
+        "Duplicate equip",
+        "wrong slot",
+        "full inventory",
+        "failed save"
+      ],
+      "avoid": "Never replace the authoritative catalog without approval"
+    },
+    "heroes": {
+      "goal": "Character catalogs and abilities",
+      "inputs": "Authorized manifest, stable IDs, ability contracts and asset rights",
+      "steps": [
+        "Audit IDs and references",
+        "map implemented abilities and cooldowns",
+        "label missing features as pending"
+      ],
+      "tests": [
+        "Missing ID",
+        "invalid cooldown",
+        "removed summon",
+        "duplicate ID"
+      ],
+      "avoid": "Do not invent existing assets, IDs or copy protected content"
+    },
+    "loot": {
+      "goal": "Loot tables and crafting",
+      "inputs": "Actual probability rules, rarity, guarantees, resource costs and RNG",
+      "steps": [
+        "Inject deterministic random sources",
+        "simulate distribution",
+        "verify guarantee bounds and idempotent reward/craft"
+      ],
+      "tests": [
+        "Fixed seed",
+        "guarantee boundary",
+        "insufficient materials",
+        "retry"
+      ],
+      "avoid": "Do not invent rates or claim statistical proof without simulation"
+    },
+    "mobile": {
+      "goal": "Mobile controls and accessibility",
+      "inputs": "Viewport, safe areas, input devices, preferences and budgets",
+      "steps": [
+        "Test touch targets and focus in portrait and landscape",
+        "validate contrast and device performance"
+      ],
+      "tests": [
+        "Narrow portrait",
+        "landscape",
+        "gamepad",
+        "long localization"
+      ],
+      "avoid": "Desktop-only validation is not mobile evidence"
+    },
+    "modeling": {
+      "goal": "3D modeling and export",
+      "inputs": "Rig, scale, pivot, topology, UV, materials and asset license",
+      "steps": [
+        "Design original geometry",
+        "verify transforms, normals and degenerates",
+        "export a real file",
+        "separate import evidence"
+      ],
+      "tests": [
+        "Wrong pivot",
+        "scale mismatch",
+        "missing material",
+        "degenerate mesh"
+      ],
+      "avoid": "Do not extract franchise assets or claim unverified Studio import"
+    },
+    "movement": {
+      "goal": "Movement and physics",
+      "inputs": "Movement state, rig, network ownership, obstacles and approved speed",
+      "steps": [
+        "Separate input, simulation and presentation",
+        "validate movement constraints and collision recovery"
+      ],
+      "tests": [
+        "Dash into wall",
+        "fall",
+        "respawn",
+        "ownership change"
+      ],
+      "avoid": "Do not trust arbitrary client position or velocity"
+    },
+    "navigation": {
+      "goal": "Pathfinding and crowds",
+      "inputs": "Agent dimensions, geometry, streaming, destination and update budget",
+      "steps": [
+        "Find route failures",
+        "bound replanning frequency",
+        "define timeout and fallback",
+        "measure query cost"
+      ],
+      "tests": [
+        "Closed door",
+        "bridge",
+        "moving target",
+        "unloaded region"
+      ],
+      "avoid": "Avoid path computation on every frame"
+    },
+    "network": {
+      "goal": "Networking and replication",
+      "inputs": "Message schemas, rate, ownership, latency and server authority",
+      "steps": [
+        "Inventory messages",
+        "validate types, lengths, state and permissions",
+        "separate cosmetic traffic",
+        "measure bandwidth"
+      ],
+      "tests": [
+        "Duplicate",
+        "invalid number",
+        "high latency",
+        "authorized flood test"
+      ],
+      "avoid": "No exploitation of other games or client-authoritative purchases"
+    },
+    "performance": {
+      "goal": "Frame time and memory",
+      "inputs": "Hardware, scene, player count, graphics setting and baseline",
+      "steps": [
+        "Measure frame-time percentiles and memory under identical conditions",
+        "isolate bottleneck",
+        "change one variable"
+      ],
+      "tests": [
+        "Respawn",
+        "crowded scene",
+        "extended session",
+        "low-end device"
+      ],
+      "avoid": "No unmeasured FPS claims or undisclosed quality reductions"
+    },
+    "persistence": {
+      "goal": "Data persistence and recovery",
+      "inputs": "Schema, stable IDs, session locks, budgets, retries and mocks",
+      "steps": [
+        "Trace reads/writes",
+        "design idempotent migrations",
+        "simulate concurrency, failures and shutdown",
+        "preserve old data"
+      ],
+      "tests": [
+        "Timeout",
+        "session conflict",
+        "retry",
+        "shutdown"
+      ],
+      "avoid": "Never modify production saves without authorization and backup"
+    },
+    "progression": {
+      "goal": "Character progression",
+      "inputs": "Current caps, explicit stat gains, migration and reward curve",
+      "steps": [
+        "Verify current limits",
+        "simulate monotonic progression and time cost",
+        "test old records and boundaries"
+      ],
+      "tests": [
+        "Minimum level",
+        "cap",
+        "maximum rank",
+        "legacy save"
+      ],
+      "avoid": "Never assume outdated caps or opaque gains are correct"
+    },
+    "qa": {
+      "goal": "Regression and test engineering",
+      "inputs": "Reproduction, environment, expected and observed behavior",
+      "steps": [
+        "Minimize failure",
+        "write failing regression",
+        "correct contract",
+        "rerun with evidence and report blockers"
+      ],
+      "tests": [
+        "Nominal",
+        "edge",
+        "concurrency",
+        "missing dependency"
+      ],
+      "avoid": "Mocks are not proof of Roblox engine behavior"
+    },
+    "raid": {
+      "goal": "Cooperative raids and parties",
+      "inputs": "Entry policy, membership, reservation, expiry and reward state",
+      "steps": [
+        "Trace selection, authorization, encounter, reward and exit",
+        "test idempotency and rejoin",
+        "clean reservations"
+      ],
+      "tests": [
+        "Partial party",
+        "expired reservation",
+        "rejoin",
+        "cancellation"
+      ],
+      "avoid": "Never bypass intended admission rules"
+    },
+    "security": {
+      "goal": "Defensive server security",
+      "inputs": "Confirmed authorization policy, trusted identities, remotes and test scope",
+      "steps": [
+        "Map trust boundaries",
+        "validate permissions, rate and context",
+        "run negative checks only in owned test environments"
+      ],
+      "tests": [
+        "Unauthorized user",
+        "malformed payload",
+        "duplicate request",
+        "disconnect"
+      ],
+      "avoid": "No bypasses, executors, cheats or secret disclosure"
+    },
+    "skillops": {
+      "goal": "Adaptive skill engineering",
+      "inputs": "Recurring incident, existing skills, evidence and scope",
+      "steps": [
+        "Compare triggers",
+        "revise before duplicating",
+        "define contract and activation cases",
+        "draft and evaluate"
+      ],
+      "tests": [
+        "Duplicate",
+        "ambiguous trigger",
+        "negative activation",
+        "non-Roblox task"
+      ],
+      "avoid": "No recursive generation, autoactivation or permission expansion"
+    },
+    "steal": {
+      "goal": "In-game item capture and return",
+      "inputs": "Game-defined ownership, transport state, destination and explicit exceptions",
+      "steps": [
+        "Model legal transitions",
+        "ensure a single authoritative owner",
+        "define rollback for loss of carrier and disconnect"
+      ],
+      "tests": [
+        "Two simultaneous captors",
+        "carrier defeated",
+        "offline owner",
+        "special source"
+      ],
+      "avoid": "Never trust ownership supplied by the client or enable real-world theft"
+    },
+    "studio": {
+      "goal": "Studio, Rojo and agent tooling",
+      "inputs": "Source of truth, version, mapping, locks, connection and backup",
+      "steps": [
+        "Verify connection and authority",
+        "compare snapshot",
+        "build isolated copy",
+        "review diff and rollback"
+      ],
+      "tests": [
+        "Missing tool",
+        "lock held",
+        "unmapped module",
+        "build failure"
+      ],
+      "avoid": "Never overwrite original places or publish automatically"
+    },
+    "ui": {
+      "goal": "UI, UX and previews",
+      "inputs": "Screen state, focus, stacking, cards, previews and viewport",
+      "steps": [
+        "Map navigation and modal state",
+        "implement single focus policy",
+        "define image fallback and preview cleanup"
+      ],
+      "tests": [
+        "Alternating modals",
+        "unavailable item",
+        "missing image",
+        "viewport resize"
+      ],
+      "avoid": "Preserve existing functional contracts"
+    },
+    "vfx": {
+      "goal": "Visual effects, camera and audio",
+      "inputs": "Gameplay events, effect lifetime, distance, audio and accessibility",
+      "steps": [
+        "Decouple cosmetics from server outcomes",
+        "bound emission and reuse",
+        "test cleanup and reduced motion"
+      ],
+      "tests": [
+        "Simultaneous attacks",
+        "death",
+        "reduced motion",
+        "missing asset"
+      ],
+      "avoid": "Avoid excessive flashes or involuntary disruption of other players"
+    },
+    "world": {
+      "goal": "Terrain, biomes and streaming",
+      "inputs": "Seed, region bounds, protected geometry, traversal, water limits and streaming",
+      "steps": [
+        "Inventory cost by region",
+        "define transitions and density budgets",
+        "protect paths",
+        "measure before and after"
+      ],
+      "tests": [
+        "Biome seam",
+        "bridge",
+        "cave",
+        "streamed-out return"
+      ],
+      "avoid": "No wholesale terrain replacement or unsupported FPS claims"
+    }
+  },
+  "presets": {
+    "arena": {
+      "title": "Arena",
+      "summary": "Score three successful strikes while training; guard and restart are separate actions.",
+      "factories": [
+        "arena",
+        "combat",
+        "movement",
+        "security",
+        "qa"
+      ]
+    },
+    "raid": {
+      "title": "Raid",
+      "summary": "Defeat a training boss, cross phases and earn exactly one token per encounter.",
+      "factories": [
+        "raid",
+        "boss",
+        "combat",
+        "loot",
+        "qa"
+      ]
+    },
+    "tycoon": {
+      "title": "Tycoon",
+      "summary": "Collect synthetic credits and buy bounded income upgrades.",
+      "factories": [
+        "bases",
+        "economy",
+        "equipment",
+        "persistence",
+        "security"
+      ]
+    },
+    "obby": {
+      "title": "Obby",
+      "summary": "Validate ordered checkpoints; the example is a route prototype, not a full obstacle course.",
+      "factories": [
+        "movement",
+        "navigation",
+        "mobile",
+        "world",
+        "qa"
+      ]
+    },
+    "exploration": {
+      "title": "Exploration",
+      "summary": "Visit distinct markers and track unique discoveries in a small prototype.",
+      "factories": [
+        "world",
+        "navigation",
+        "art",
+        "performance",
+        "design"
+      ]
+    }
+  }
+}
