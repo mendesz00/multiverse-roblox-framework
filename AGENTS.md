@@ -16,3 +16,5 @@ This is the independent public framework, not the private game.
 - Studio Inspector: run lune run tools/studio-plugin/tests/run.luau and compile the plugin model. Keep it read-only, no source reads, HTTP, place mutations or persistent reports. Manual Studio installation remains a separate gate.
 
 - MCP: run python3 tools/mcp-server/tests/test_server.py. No execution, network, arbitrary paths or project writes. Keep static catalogs in sync and distinguish handshake tests from real host compatibility.
+
+- Distribution: run python tools/release/tests/test_distribution.py, verify the full bundle on CI, and preserve unsigned-manifest limitations. The CLI defaults to an installation plan; explicit --apply copies only new folders. No automatic release or production publication.

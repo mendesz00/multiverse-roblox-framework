@@ -19,3 +19,5 @@ The current workflow also builds checksummed artifacts and runs an integration s
 - [Run 46774885436](https://github.com/mendesz00/multiverse-roblox-framework/actions/runs/46774885436): 26 Python tests, six Luau suites and all five generated project tests/builds passed on 3abb617. Studio Inspector requires its own CI run and manual installation check.
 
 - [Run 46776072939](https://github.com/mendesz00/multiverse-roblox-framework/actions/runs/46776072939): previous suites and Studio Inspector audit, catalog, syntax and model build passed on fdba52f. Studio runtime remains pending. MCP and HTML directory require new CI evidence.
+
+- [Run 46776869575](https://github.com/mendesz00/multiverse-roblox-framework/actions/runs/46776869575): 37 Python tests, six Luau suites, all generated projects, Studio plugin build and read-only MCP subprocess checks passed on 3015a34. Unified distribution and portability require new CI results.

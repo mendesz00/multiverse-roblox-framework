@@ -23,3 +23,5 @@
 - Studio Inspector 0.1: local docked plugin, bounded structural inventory, static product catalog, standalone audit tests and checksummed model build.
 
 - MCP server 0.1: five read-only stdio tools, handshake and transport tests; offline searchable skill directory.
+
+- Unified developer CLI, opt-in skill installer, preview bundle manifest verification and cross-platform CLI test matrix.

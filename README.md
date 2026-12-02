@@ -46,6 +46,10 @@ Experimental, dependency-free Luau primitives for Roblox game servers. Built ind
 | StatusEffects | Deterministic status duration tracking |
 | ReplayWindow | Monotonic per-session sequence validation |
 
+## Unified distribution
+
+[Start here](docs/START_HERE.md) — use `python multiverse.py doctor`, `catalog`, `project list`, or plan a selected skill installation with `install-skills`. Download the unified preview bundle from a successful CI run. [Compatibility matrix](docs/COMPATIBILITY.md).
+
 ## Start
 
 [Installation guide](docs/INSTALL.md) · [Validation evidence](docs/VALIDATION.md) · [Download CI builds](https://github.com/mendesz00/multiverse-roblox-framework/actions)
