@@ -1,6 +1,6 @@
 # Roblox Project Forge 0.1
 
-Generate a fresh, isolated educational Roblox prototype from one of five presets. Each contains a Rojo DataModel mapping, 19 reusable Luau components, preset-specific gameplay rules, server-authoritative proximity interactions, a read-only HUD, generated standalone assertions and a checksummed selection of relevant adaptive factory skills.
+Generate a fresh, isolated educational Roblox prototype from one of five presets. Each contains a Rojo DataModel mapping, 23 reusable Luau components, preset-specific gameplay rules, server-authoritative proximity interactions, a read-only HUD, generated standalone assertions and a checksummed selection of relevant adaptive factory skills.
 
 | Preset | Demonstrated mechanic |
 | --- | --- |

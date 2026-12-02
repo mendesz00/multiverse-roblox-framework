@@ -1,6 +1,6 @@
 -- Generated static catalog; no network access.
 return {
-    modules = {"AnimationPlan", "Combat", "Cooldown", "Equipment", "FixedStep", "GridLayout", "GridNoise", "Inventory", "Party", "PhaseTracker", "RateLimiter", "ReplayWindow", "Spacing", "SpatialHash", "StateMachine", "StatusEffects", "UtilityAI", "WeightedChoice", "WorkQueue"},
+    modules = {"ActionTimeline", "AnimationPlan", "Combat", "Cooldown", "Equipment", "FixedStep", "GridLayout", "GridNoise", "HitRegistry", "Inventory", "Party", "PhaseTracker", "PityCounter", "RateLimiter", "ReplayWindow", "Spacing", "SpatialHash", "StateMachine", "StatusEffects", "TransactionLedger", "UtilityAI", "WeightedChoice", "WorkQueue"},
     factories = {
         {id="ai", title="Tactical NPC decisions"},
         {id="animation", title="Rigging and animation"},

@@ -17,7 +17,7 @@ end
 
 function Limiter:allow(key, cost)
     assert(key ~= nil, "key required")
-    cost = cost or 1
+    if cost == nil then cost = 1 end
     assert(positive(cost) and cost <= self.capacity, "invalid cost")
     local now = self.clock()
     assert(type(now) == "number" and now == now and math.abs(now) < math.huge, "invalid time")

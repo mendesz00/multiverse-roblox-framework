@@ -45,6 +45,10 @@ Experimental, dependency-free Luau primitives for Roblox game servers. Built ind
 | SpatialHash | Bounded planar proximity index |
 | StatusEffects | Deterministic status duration tracking |
 | ReplayWindow | Monotonic per-session sequence validation |
+| TransactionLedger | Bounded in-memory idempotent transfers |
+| HitRegistry | Per-attack target deduplication |
+| PityCounter | Deterministic hard-pity counter |
+| ActionTimeline | Integer-tick attack phases |
 
 ## Unified distribution
 
@@ -65,6 +69,7 @@ lune run tests/adapters.luau
 lune run tests/hardening.luau
 lune run tests/integration.luau
 lune run tests/properties.luau
+lune run tests/adversarial.luau
 ```
 
 See [security boundaries](docs/THREAT_MODEL.md) and [benchmark instructions](docs/BENCHMARKS.md). The CI workflow, if enabled, records results. See [usage](docs/USAGE.md), [API](docs/API.md), [limitations](docs/RELEASE_CHECKLIST.md), [contributing](CONTRIBUTING.md), [security](SECURITY.md).
@@ -73,6 +78,6 @@ Wally metadata is prepared but publishing is disabled until package validation a
 
 ## Português
 
-Biblioteca experimental com 19 componentes Luau independentes para servidores Roblox. Sem dependências de terceiros no código da biblioteca. A demo Rojo e os testes devem ser executados antes de uso em produção. Não é um motor AAA completo: são componentes pequenos para construir sistemas maiores.
+Biblioteca experimental com 23 componentes Luau independentes para servidores Roblox. Sem dependências de terceiros no código da biblioteca. A demo Rojo e os testes devem ser executados antes de uso em produção. Não é um motor AAA completo: são componentes pequenos para construir sistemas maiores.
 
 [Guia de uso e contribuições](docs/USAGE.md) · [Licença MIT](LICENSE)

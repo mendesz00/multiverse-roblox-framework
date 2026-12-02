@@ -19,4 +19,8 @@ return table.freeze({
     SpatialHash = require(script.SpatialHash),
     StatusEffects = require(script.StatusEffects),
     ReplayWindow = require(script.ReplayWindow),
+    ActionTimeline = require(script.ActionTimeline),
+    HitRegistry = require(script.HitRegistry),
+    PityCounter = require(script.PityCounter),
+    TransactionLedger = require(script.TransactionLedger),
 })

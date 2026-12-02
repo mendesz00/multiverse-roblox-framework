@@ -1,6 +1,7 @@
 {
   "schema": 1,
   "modules": [
+    "ActionTimeline",
     "AnimationPlan",
     "Combat",
     "Cooldown",
@@ -8,15 +9,18 @@
     "FixedStep",
     "GridLayout",
     "GridNoise",
+    "HitRegistry",
     "Inventory",
     "Party",
     "PhaseTracker",
+    "PityCounter",
     "RateLimiter",
     "ReplayWindow",
     "Spacing",
     "SpatialHash",
     "StateMachine",
     "StatusEffects",
+    "TransactionLedger",
     "UtilityAI",
     "WeightedChoice",
     "WorkQueue"

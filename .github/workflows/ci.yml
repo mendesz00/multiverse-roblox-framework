@@ -36,6 +36,7 @@ jobs:
           lune run tests/hardening.luau
           lune run tests/integration.luau
           lune run tests/properties.luau
+          lune run tests/adversarial.luau
       - name: Record reproducible benchmark output
         run: lune run benchmarks/run.luau
       - name: Build demo and standalone package

@@ -1,6 +1,6 @@
 # v0.1.0-alpha.1 — Developer Ecosystem preview
 
-MIT-licensed independent Roblox toolkit: 19 Luau modules, 31 Agent Skills, 30 adaptive factory profiles, five starter project presets, read-only Studio Inspector, read-only MCP server and offline skill directory. Includes a unified CLI and a checksummed preview bundle.
+MIT-licensed independent Roblox toolkit: 23 Luau modules, 31 Agent Skills, 30 adaptive factory profiles, five starter project presets, read-only Studio Inspector, read-only MCP server and offline skill directory. Includes a unified CLI and a checksummed preview bundle.
 
 This is a preview, not a stable release. Studio Play, multiplayer, mobile devices, plugin installation, real Claude/Codex activation and Wally registry publication remain separate gates. No external adoption, production readiness or Anthropic eligibility is claimed.
 

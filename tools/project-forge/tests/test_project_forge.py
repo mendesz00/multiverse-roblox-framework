@@ -18,7 +18,7 @@ class ProjectTests(unittest.TestCase):
             result=f.create(out,preset,"Test Game")
             self.assertEqual(result["preset"],preset)
             self.assertEqual(result["studio"],"not evaluated")
-            self.assertEqual(len(list((out/"src/server/MultiverseFramework").glob("*.luau"))),20)
+            self.assertEqual(len(list((out/"src/server/MultiverseFramework").glob("*.luau"))),24)
             self.assertEqual(f.pack.verify(out/"skill-review-pack")["selected"],sorted(cfg["factories"]))
             self.assertTrue((out/"tests/run.luau").is_file())
             mapping=json.loads((out/"default.project.json").read_text())

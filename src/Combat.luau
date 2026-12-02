@@ -4,7 +4,7 @@ local function nonnegative(n)
     return type(n) == "number" and n >= 0 and n < math.huge
 end
 function Combat.damage(attack, defense, multiplier)
-    multiplier = multiplier or 1
+    if multiplier == nil then multiplier = 1 end
     assert(nonnegative(attack) and nonnegative(defense) and nonnegative(multiplier), "invalid stats")
     local value = attack * (100 / (100 + defense)) * multiplier
     assert(nonnegative(value), "damage overflow")

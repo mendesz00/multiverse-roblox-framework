@@ -18,3 +18,5 @@ This is the independent public framework, not the private game.
 - MCP: run python3 tools/mcp-server/tests/test_server.py. No execution, network, arbitrary paths or project writes. Keep static catalogs in sync and distinguish handshake tests from real host compatibility.
 
 - Distribution: run python tools/release/tests/test_distribution.py, verify the full bundle on CI, and preserve unsigned-manifest limitations. The CLI defaults to an installation plan; explicit --apply copies only new folders. No automatic release or production publication.
+
+- Run tests/adversarial.luau with the other Luau suites. Transaction and reward primitives are in-memory; document persistence/authority boundaries. Keep Studio and MCP catalogs synchronized with src.

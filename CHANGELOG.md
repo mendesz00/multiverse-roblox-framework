@@ -25,3 +25,5 @@
 - MCP server 0.1: five read-only stdio tools, handshake and transport tests; offline searchable skill directory.
 
 - Unified developer CLI, opt-in skill installer, preview bundle manifest verification and cross-platform CLI test matrix.
+
+- Add bounded TransactionLedger, HitRegistry, PityCounter and ActionTimeline; adversarial checks for conservation, duplicate handling and timing boundaries. Reject false optional numeric inputs in Combat and RateLimiter.
