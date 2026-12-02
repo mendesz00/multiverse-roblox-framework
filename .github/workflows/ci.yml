@@ -108,3 +108,20 @@ jobs:
           path: project-dist/
           if-no-files-found: error
           retention-days: 30
+      - name: Test and build Studio Inspector
+        shell: bash
+        run: |
+          set -euo pipefail
+          lune run tools/studio-plugin/tests/run.luau
+          mkdir -p studio-dist
+          rojo build tools/studio-plugin/default.project.json -o studio-dist/MultiverseStudioPlugin.rbxm
+          test -s studio-dist/MultiverseStudioPlugin.rbxm
+          cp tools/studio-plugin/README.md LICENSE studio-dist/
+          (cd studio-dist && sha256sum MultiverseStudioPlugin.rbxm README.md LICENSE > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+      - name: Upload Studio Inspector
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: studio-plugin
+          path: studio-dist/
+          if-no-files-found: error
+          retention-days: 30

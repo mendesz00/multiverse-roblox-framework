@@ -14,6 +14,10 @@ Experimental, dependency-free Luau primitives for Roblox game servers. Built ind
 
 [Roblox Project Forge](tools/project-forge/README.md) generates five isolated Rojo starter prototypes (arena, raid, tycoon, obby, exploration) with gameplay rules, server interactions, HUD, standalone tests and staged adaptive skills. No existing game is modified.
 
+## Studio plugin
+
+[Multiverse Studio Inspector](tools/studio-plugin/README.md) provides a local read-only docked inventory and catalog. No source or project data is uploaded or modified. Download its CI-built model and validate installation in an isolated Studio project.
+
 ## Modules
 
 | Module | Purpose |

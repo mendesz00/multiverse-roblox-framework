@@ -12,3 +12,5 @@ This is the independent public framework, not the private game.
 - For Skill Forge changes run python3 -m unittest discover -s skills/roblox-skill-forge/tests -v; keep generated drafts and private profiles out of source control. Structural tests are not agent activation tests.
 
 - Project Forge: run tools/project-forge/tests/test_project_forge.py and generate/build all five presets in disposable directories; do not modify existing games or auto-install staged skills.
+
+- Studio Inspector: run lune run tools/studio-plugin/tests/run.luau and compile the plugin model. Keep it read-only, no source reads, HTTP, place mutations or persistent reports. Manual Studio installation remains a separate gate.

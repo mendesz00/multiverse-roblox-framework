@@ -19,3 +19,5 @@
 - Skill Forge 1.2.1: selective factory export with checksum manifests, tamper checks, overwrite refusal and archive-install smoke test.
 
 - Project Forge 0.1: five standalone Roblox starter presets, generated tests, Rojo builds, HUD and staged skill packs.
+
+- Studio Inspector 0.1: local docked plugin, bounded structural inventory, static product catalog, standalone audit tests and checksummed model build.
